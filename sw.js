@@ -1,6 +1,6 @@
 /* Service worker do Diagnóstico do Ciclo: guarda o app no aparelho para funcionar sem internet.
    Ao publicar uma versão nova, mude o número abaixo. */
-const VERSAO = 'diagnostico-ciclo-v1.0.3';
+const VERSAO = 'diagnostico-ciclo-v1.0.4';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
