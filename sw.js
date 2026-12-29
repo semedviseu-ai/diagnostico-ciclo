@@ -1,10 +1,10 @@
 /* Service worker do Diagnóstico do Ciclo: guarda o app no aparelho para funcionar sem internet.
    Ao publicar uma versão nova, mude o número abaixo. */
-const VERSAO = 'diagnostico-ciclo-v1.5.0';
+const VERSAO = 'diagnostico-ciclo-v1.6.0';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)));
+  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })))));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('diagnostico-ciclo-') && k !== VERSAO)   /* só os caches DESTE app: o mesmo endereço também hospeda o outro diário */.map(k => caches.delete(k)))).then(() => self.clients.claim()));
